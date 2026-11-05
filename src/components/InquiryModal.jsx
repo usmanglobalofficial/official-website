@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, CheckCircle2, MessageSquare, Phone, Mail, Loader2, Globe } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
 
 const ADMIN_EMAIL = 'info@usmanglobal.com';
 const WHATSAPP_NUMBER = '+971 54 996 9994';
@@ -58,6 +59,20 @@ export default function InquiryModal({ isOpen, onClose, defaultProduct = '' }) {
     };
 
     try {
+      try {
+        await base44.entities.CustomerInquiry.create({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company || 'Not Specified',
+          country: formData.country || 'Not Specified',
+          message: formData.message,
+          status: 'new',
+        });
+      } catch (saveErr) {
+        console.warn('Local inquiry save notice:', saveErr);
+      }
+
       const response = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
         method: 'POST',
         headers: {

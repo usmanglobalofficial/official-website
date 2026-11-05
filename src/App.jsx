@@ -14,6 +14,7 @@ import Contact from './pages/Contact';
 import Catalogue from './pages/Catalogue';
 import React from 'react';
 import ProtectedAdminRoute from '@/components/admin/ProtectedAdminRoute';
+import AdminLogin from '@/components/admin/AdminLogin';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
 class ErrorBoundary extends React.Component {
@@ -81,6 +82,7 @@ const AuthenticatedApp = () => {
         <Route path="/catalog" element={<Catalogue />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/admin/login" element={<AdminLogin onLoginSuccess={() => { window.location.href = '/admin'; }} />} />
         <Route path="/admin" element={<ProtectedAdminRoute><Admin /></ProtectedAdminRoute>} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>

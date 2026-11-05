@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle2, RotateCcw } from 'lucide-react';
 import { useSiteContent } from '@/hooks/useSiteContent';
+import { base44 } from '@/api/base44Client';
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', message: '', website: '' });
@@ -52,6 +53,16 @@ export default function ContactSection() {
       if (response.ok || (data && (data.success === 'true' || data.success === true || (data.message && data.message.includes('Activate'))))) {
         setLastInquiry({ ...form });
         setSubmitted(true);
+        try {
+          await base44.entities.CustomerInquiry.create({
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            company: form.company || 'Not Specified',
+            message: form.message,
+            status: 'new',
+          });
+        } catch {}
         setForm({ name: '', email: '', phone: '', company: '', message: '', website: '' });
       } else {
         throw new Error(data?.message || 'Unable to submit enquiry right now.');
