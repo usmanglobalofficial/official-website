@@ -42,16 +42,8 @@ export default function Catalogue() {
   const { toast } = useToast();
   const { products: catalogueProducts, categories: catalogueCategories, loading: catalogueLoading } = useCatalogue();
 
-  // Draft filters (only applied after the user presses Apply Filters)
-  const [draftCategoryId, setDraftCategoryId] = useState('all');
-  const [draftGrade, setDraftGrade] = useState('all');
-  const [draftOrigin, setDraftOrigin] = useState('all');
-  const [draftStock, setDraftStock] = useState('all');
-  const [draftMedia, setDraftMedia] = useState('all');
-  const [draftSort, setDraftSort] = useState('default');
-
-  // Applied filters (drive the visible product list)
-  const [appliedFilters, setAppliedFilters] = useState({
+  // Filters: change only when the user changes them (opening a product never changes them)
+  const [filters, setFilters] = useState({
     grade: 'all',
     origin: 'all',
     stock: 'all',
@@ -67,10 +59,20 @@ export default function Catalogue() {
       ? 'all'
       : rawCategoryId;
 
-  // Keep the category selection in sync with the URL
-  useEffect(() => {
-    setDraftCategoryId(activeCategoryId);
-  }, [activeCategoryId]);
+  // Category filter changes only when the user picks a category or opens a category link
+  const handleSelectCategory = (categoryId) => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (categoryId === 'all') {
+      nextParams.delete('category');
+    } else {
+      nextParams.set('category', categoryId);
+    }
+    setSearchParams(nextParams, { replace: false });
+  };
+
+  const updateFilter = (field, value) => {
+    setFilters((prev) => ({ ...prev, [field]: value }));
+  };
 
   // Read ?item= or ?product= or ?reel= from URL
   const activeItemId = searchParams.get('item') || searchParams.get('product') || searchParams.get('reel');
@@ -133,37 +135,13 @@ export default function Catalogue() {
     }
   }, [selectedProduct, activeMediaTab]);
 
-  // Reset the 9-product view limit when applied filters change
+  // Reset the 9-product view limit when filters change
   useEffect(() => {
     setVisibleCount(9);
-  }, [activeCategoryId, searchQuery, appliedFilters]);
-
-  // Apply the selected category and filters together
-  const handleApplyFilters = () => {
-    setAppliedFilters({
-      grade: draftGrade,
-      origin: draftOrigin,
-      stock: draftStock,
-      media: draftMedia,
-      sort: draftSort,
-    });
-    const nextParams = new URLSearchParams(searchParams);
-    if (draftCategoryId === 'all') {
-      nextParams.delete('category');
-    } else {
-      nextParams.set('category', draftCategoryId);
-    }
-    setSearchParams(nextParams, { replace: false });
-  };
+  }, [activeCategoryId, searchQuery, filters]);
 
   const resetAllFilters = () => {
-    setDraftCategoryId('all');
-    setDraftGrade('all');
-    setDraftOrigin('all');
-    setDraftStock('all');
-    setDraftMedia('all');
-    setDraftSort('default');
-    setAppliedFilters({ grade: 'all', origin: 'all', stock: 'all', media: 'all', sort: 'default' });
+    setFilters({ grade: 'all', origin: 'all', stock: 'all', media: 'all', sort: 'default' });
     setSearchQuery('');
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete('category');
@@ -171,16 +149,9 @@ export default function Catalogue() {
   };
 
   const activeFilterCount =
-    [appliedFilters.grade, appliedFilters.origin, appliedFilters.stock, appliedFilters.media].filter((value) => value !== 'all').length +
-    (appliedFilters.sort !== 'default' ? 1 : 0);
+    [filters.grade, filters.origin, filters.stock, filters.media].filter((value) => value !== 'all').length +
+    (filters.sort !== 'default' ? 1 : 0);
   const hasActiveFilters = activeCategoryId !== 'all' || !!searchQuery || activeFilterCount > 0;
-  const hasPendingChanges =
-    draftCategoryId !== activeCategoryId ||
-    draftGrade !== appliedFilters.grade ||
-    draftOrigin !== appliedFilters.origin ||
-    draftStock !== appliedFilters.stock ||
-    draftMedia !== appliedFilters.media ||
-    draftSort !== appliedFilters.sort;
 
   // Open single product video/photo modal and update URL
   const handleOpenProduct = (product, initialTab) => {
@@ -338,32 +309,32 @@ export default function Catalogue() {
           .filter(Boolean)
           .some((value) => String(value).toLowerCase().includes(q));
 
-      const matchesGrade = appliedFilters.grade === 'all' || prod.grade === appliedFilters.grade;
-      const matchesOrigin = appliedFilters.origin === 'all' || prod.origin === appliedFilters.origin;
-      const matchesStock = appliedFilters.stock === 'all' || getStockState(prod) === appliedFilters.stock;
+      const matchesGrade = filters.grade === 'all' || prod.grade === filters.grade;
+      const matchesOrigin = filters.origin === 'all' || prod.origin === filters.origin;
+      const matchesStock = filters.stock === 'all' || getStockState(prod) === filters.stock;
 
       const hasVideo = !!prod.videoUrl;
       const hasImages = Array.isArray(prod.images) && prod.images.length > 0;
       const matchesMedia =
-        appliedFilters.media === 'all' ||
-        (appliedFilters.media === 'video' && hasVideo) ||
-        (appliedFilters.media === 'images' && hasImages) ||
-        (appliedFilters.media === 'both' && hasVideo && hasImages);
+        filters.media === 'all' ||
+        (filters.media === 'video' && hasVideo) ||
+        (filters.media === 'images' && hasImages) ||
+        (filters.media === 'both' && hasVideo && hasImages);
 
       return matchesCategory && matchesSearch && matchesGrade && matchesOrigin && matchesStock && matchesMedia;
     });
 
-    if (appliedFilters.sort === 'title-az') {
+    if (filters.sort === 'title-az') {
       return [...filtered].sort((a, b) => String(a.title).localeCompare(String(b.title)));
     }
-    if (appliedFilters.sort === 'stock-high') {
+    if (filters.sort === 'stock-high') {
       return [...filtered].sort((a, b) => Number(b.stock || 0) - Number(a.stock || 0));
     }
-    if (appliedFilters.sort === 'stock-low') {
+    if (filters.sort === 'stock-low') {
       return [...filtered].sort((a, b) => Number(a.stock || 0) - Number(b.stock || 0));
     }
     return filtered;
-  }, [activeCategoryId, searchQuery, appliedFilters, catalogueProducts]);
+  }, [activeCategoryId, searchQuery, filters, catalogueProducts]);
 
   const visibleProducts = filteredProducts.slice(0, visibleCount);
 
@@ -433,7 +404,7 @@ export default function Catalogue() {
                       <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
                       Categories
                     </span>
-                    {(hasActiveFilters || hasPendingChanges) && (
+                    {hasActiveFilters && (
                       <button
                         onClick={resetAllFilters}
                         className="text-[11px] text-primary hover:underline font-semibold"
@@ -446,9 +417,9 @@ export default function Catalogue() {
                   <div className="space-y-1">
                     {/* All Categories Option */}
                     <button
-                      onClick={() => setDraftCategoryId('all')}
+                      onClick={() => handleSelectCategory('all')}
                       className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                        draftCategoryId === 'all'
+                        activeCategoryId === 'all'
                           ? 'bg-slate-900 text-white shadow-sm'
                           : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                       }`}
@@ -458,7 +429,7 @@ export default function Catalogue() {
                         All Commodities
                       </span>
                       <span className={`text-[11px] px-2 py-0.5 rounded-full ${
-                        draftCategoryId === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                        activeCategoryId === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
                       }`}>
                         {catalogueProducts.length}
                       </span>
@@ -467,11 +438,11 @@ export default function Catalogue() {
                     {/* Category List */}
                     {catalogueCategories.map((cat) => {
                       const count = catalogueProducts.filter((p) => p.categoryId === cat.id).length;
-                      const isActive = draftCategoryId === cat.id;
+                      const isActive = activeCategoryId === cat.id;
                       return (
                         <button
                           key={cat.id}
-                          onClick={() => setDraftCategoryId(cat.id)}
+                          onClick={() => handleSelectCategory(cat.id)}
                           className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all text-left ${
                             isActive
                               ? 'bg-primary text-primary-foreground shadow-sm'
@@ -507,8 +478,8 @@ export default function Catalogue() {
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-600 mb-1">Grade / Quality</label>
                     <select
-                      value={draftGrade}
-                      onChange={(e) => setDraftGrade(e.target.value)}
+                      value={filters.grade}
+                      onChange={(e) => updateFilter('grade', e.target.value)}
                       className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
                     >
                       <option value="all">All Grades</option>
@@ -521,8 +492,8 @@ export default function Catalogue() {
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-600 mb-1">Origin</label>
                     <select
-                      value={draftOrigin}
-                      onChange={(e) => setDraftOrigin(e.target.value)}
+                      value={filters.origin}
+                      onChange={(e) => updateFilter('origin', e.target.value)}
                       className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
                     >
                       <option value="all">All Origins</option>
@@ -535,8 +506,8 @@ export default function Catalogue() {
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-600 mb-1">Stock Availability</label>
                     <select
-                      value={draftStock}
-                      onChange={(e) => setDraftStock(e.target.value)}
+                      value={filters.stock}
+                      onChange={(e) => updateFilter('stock', e.target.value)}
                       className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
                     >
                       <option value="all">All Stock</option>
@@ -549,8 +520,8 @@ export default function Catalogue() {
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-600 mb-1">Media Type</label>
                     <select
-                      value={draftMedia}
-                      onChange={(e) => setDraftMedia(e.target.value)}
+                      value={filters.media}
+                      onChange={(e) => updateFilter('media', e.target.value)}
                       className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
                     >
                       <option value="all">All Media</option>
@@ -563,8 +534,8 @@ export default function Catalogue() {
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-600 mb-1">Sort By</label>
                     <select
-                      value={draftSort}
-                      onChange={(e) => setDraftSort(e.target.value)}
+                      value={filters.sort}
+                      onChange={(e) => updateFilter('sort', e.target.value)}
                       className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
                     >
                       <option value="default">Recommended</option>
@@ -574,23 +545,9 @@ export default function Catalogue() {
                     </select>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleApplyFilters}
-                    className={`w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold transition-all ${
-                      hasPendingChanges
-                        ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm'
-                        : 'bg-slate-900 text-white hover:bg-slate-800'
-                    }`}
-                  >
-                    <Check className="w-3.5 h-3.5" />
-                    Apply Filters
-                  </button>
-                  {hasPendingChanges && (
-                    <p className="text-[10px] text-amber-600 font-semibold text-center leading-snug">
-                      You changed a filter. Press Apply Filters to update the products.
-                    </p>
-                  )}
+                  <p className="text-[10px] text-slate-500 font-medium text-center leading-snug">
+                    Filters update the products right away. Use Reset All to clear them.
+                  </p>
                 </div>
 
                 {/* Dedicated Share Box For Active Category */}
