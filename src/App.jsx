@@ -16,6 +16,7 @@ import React from 'react';
 import ProtectedAdminRoute from '@/components/admin/ProtectedAdminRoute';
 import AdminLogin from '@/components/admin/AdminLogin';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import RouteTransition from '@/components/RouteTransition';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -98,6 +99,7 @@ function App() {
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
         <Router>
+          <RouteTransition />
           <AuthenticatedApp />
         </Router>
         <Toaster />

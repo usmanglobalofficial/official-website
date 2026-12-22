@@ -7,8 +7,6 @@ import {
   Check,
   Copy,
   X,
-  Volume2,
-  VolumeX,
   Package,
   Globe,
   ArrowRight,
@@ -28,512 +26,61 @@ import {
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useToast } from '@/components/ui/use-toast';
-
-// Available video assets (including the client's uploaded Google Drive video)
-const VIDEO_ASSETS = {
-  clientShowcase: '/videos/product-showcase.mp4', // Google Drive client uploaded video
-  factory2: '/videos/factory-2.webm',             // Factory 2 local video
-  sorting: 'https://media.base44.com/videos/public/69e988326d6c056fafdd45f7/af5412872_CO-Virtual-Tour.mp4',
-  baling: 'https://media.base44.com/videos/public/69e988326d6c056fafdd45f7/c22eeaf2d_WhatsAppVideo2026-09-22at115900AM.mp4',
-  grading: '/videos/factory-2.webm',
-  sortingBay: 'https://media.base44.com/videos/public/69e988326d6c056fafdd45f7/af5412872_CO-Virtual-Tour.mp4',
-};
-
-// Real Usman Global facility & product images from client Google Drive
-const CLIENT_IMAGES = {
-  balesWarehouseStack: '/images/products/ug-image-1.jpg',   // Massive vertical export-ready bale stack with stencils
-  garmentSortingCage: '/images/products/ug-image-2.jpg',    // Metal sorting cage trolley with folded shirts & garments
-  cottonTowelsWipers: '/images/products/ug-image-3.jpg',    // Neat stack of clean folded cotton towels & industrial wiping materials
-  summerColorCart: '/images/products/ug-image-4.jpg',       // Blue mobile sorting cart #87 with summer garments & partywear
-  fashionLaceSilkCart: '/images/products/ug-image-5.jpg',   // Industrial mesh trolley filled with premium ladies dresses, silks & laces
-};
-
-// CATEGORIES CONFIGURATION
-export const CATALOGUE_CATEGORIES = [
-  {
-    id: 'cream-grade',
-    label: 'Cream Grade (Premium)',
-    badge: 'Cream AAA',
-    tagline: 'Top-tier European & UK branded collections with near-new appeal.',
-    baleRange: '45kg / 55kg bales',
-  },
-  {
-    id: 'tropical-summer',
-    label: 'Tropical Summer Mix',
-    badge: 'Export Grade A',
-    tagline: 'High-turnover lightweight summer garments for African & Asian warm markets.',
-    baleRange: '55kg / 80kg bales',
-  },
-  {
-    id: 'shoes-footwear',
-    label: 'Used Shoes & Sneakers',
-    badge: 'Paired Grade A',
-    tagline: 'Paired athletic, casual and formal shoes securely tied in sacks.',
-    baleRange: '25kg / 30kg sacks',
-  },
-  {
-    id: 'vintage-streetwear',
-    label: 'Vintage & 90s Streetwear',
-    badge: 'Curated Selection',
-    tagline: 'Hand-picked vintage denim, band tees, and 90s branded streetwear.',
-    baleRange: '35kg / 45kg boxes/bales',
-  },
-  {
-    id: 'bags-accessories',
-    label: 'Bags & Leather Belts',
-    badge: 'Grade A Hardware',
-    tagline: 'Fashion handbags, backpacks, and genuine leather belts with working zippers.',
-    baleRange: '30kg / 45kg sacks',
-  },
-  {
-    id: 'winter-outerwear',
-    label: 'Winter Outerwear & Knit',
-    badge: 'Cold Climate',
-    tagline: 'Puffer jackets, fleece pullovers, and wool knitwear for cold regions.',
-    baleRange: '45kg / 80kg bales',
-  },
-  {
-    id: 'cotton-recycling',
-    label: 'Recycled Cotton Wipers',
-    badge: 'Industrial Eco',
-    tagline: 'Clean, metal-free industrial cotton wipers for marine and automotive workshops.',
-    baleRange: '10kg polybags / 100kg bales',
-  },
-];
-
-// PRODUCTS DATA WITH VIDEO REELS AND PHOTO DESIGN GALLERIES
-export const CATALOGUE_PRODUCTS = [
-  // 1. CREAM GRADE
-  {
-    id: 'cream-ladies-summer-dresses',
-    categoryId: 'cream-grade',
-    title: 'Cream Ladies Summer Dresses',
-    grade: 'Cream (Grade AAA)',
-    baleWeight: '45kg transparent bale',
-    pieceCount: '~120-140 pieces',
-    origin: 'UK & Italy Collections',
-    description: 'High-end floral, cocktail, and casual summer dresses in near-new condition with designer labels. No fading, holes, or defects.',
-    videoUrl: VIDEO_ASSETS.clientShowcase, // Client uploaded video!
-    images: [
-      CLIENT_IMAGES.fashionLaceSilkCart,
-      CLIENT_IMAGES.summerColorCart,
-      CLIENT_IMAGES.balesWarehouseStack,
-    ],
-    duration: '0:45',
-    location: 'Sharjah Main Facility',
-    features: ['Client Verified Video Quality', 'Modern European cuts', 'Zero stains or tears', 'High proportion of silks & linens'],
-  },
-  {
-    id: 'cream-ladies-silk-blouses',
-    categoryId: 'cream-grade',
-    title: 'Cream Ladies Silk & Chiffon Blouses',
-    grade: 'Cream (Grade AAA)',
-    baleWeight: '45kg compact bale',
-    pieceCount: '~160-180 pieces',
-    origin: 'UK & Germany',
-    description: 'Elegant women tops, blouses, and tunics. Premium lightweight fabrics with contemporary patterns and zero signs of wear.',
-    videoUrl: VIDEO_ASSETS.sorting,
-    images: [
-      CLIENT_IMAGES.fashionLaceSilkCart,
-      CLIENT_IMAGES.summerColorCart,
-      CLIENT_IMAGES.garmentSortingCage,
-    ],
-    duration: '0:45',
-    location: 'Sharjah Sorting Floor',
-    features: ['High retail resale value', 'Pressed & neatly bale-packed', 'Ready for boutique display'],
-  },
-  {
-    id: 'cream-mens-polo-shirts',
-    categoryId: 'cream-grade',
-    title: 'Cream Mens Branded Polo Shirts',
-    grade: 'Cream (Grade AAA)',
-    baleWeight: '45kg / 55kg bale',
-    pieceCount: '~140-160 pieces',
-    origin: 'UK, France & Australia',
-    description: 'Branded short-sleeve and long-sleeve polo shirts in cotton pique. Strong collar shapes, intact buttons, vibrant colors.',
-    videoUrl: VIDEO_ASSETS.baling,
-    images: [
-      CLIENT_IMAGES.garmentSortingCage,
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.summerColorCart,
-    ],
-    duration: '1:05',
-    location: 'Packing Unit #2',
-    features: ['Major global fashion brands', 'No collar stretch or fraying', 'Solid & striped assortment'],
-  },
-  {
-    id: 'cream-mens-lightweight-chinos',
-    categoryId: 'cream-grade',
-    title: 'Cream Mens Chinos & Slim Trousers',
-    grade: 'Cream (Grade AAA)',
-    baleWeight: '55kg bale',
-    pieceCount: '~90-105 pieces',
-    origin: 'Europe & UK',
-    description: 'Clean modern chino trousers in beige, navy, olive, and black. Pristine cuffs and waistbands.',
-    videoUrl: null, // New design photo arrival!
-    images: [
-      CLIENT_IMAGES.garmentSortingCage,
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.fashionLaceSilkCart,
-    ],
-    duration: null,
-    location: 'Inspection Floor',
-    features: ['Latest Design Arrival (Photo Gallery)', 'Modern slim & regular cuts', '100% cotton & stretch blends'],
-  },
-  {
-    id: 'cream-activewear-gym-apparel',
-    categoryId: 'cream-grade',
-    title: 'Cream Branded Activewear & Gym Set',
-    grade: 'Cream (Grade AAA)',
-    baleWeight: '45kg bale',
-    pieceCount: '~150-170 pieces',
-    origin: 'UK & Australia',
-    description: 'High-performance sportswear: compression leggings, gym tanks, moisture-wicking tees, and training shorts.',
-    videoUrl: VIDEO_ASSETS.clientShowcase,
-    images: [
-      CLIENT_IMAGES.summerColorCart,
-      CLIENT_IMAGES.garmentSortingCage,
-      CLIENT_IMAGES.balesWarehouseStack,
-    ],
-    duration: '0:48',
-    location: 'Main Plant Sharjah',
-    features: ['Top athletic brand labels', 'Quick dry & stretch elasticity', 'Unisex assortment'],
-  },
-
-  // 2. TROPICAL SUMMER MIX (GRADE A)
-  {
-    id: 'grade-a-mens-printed-tshirts',
-    categoryId: 'tropical-summer',
-    title: 'Grade A Mens Printed & Plain T-Shirts',
-    grade: 'Export Grade A',
-    baleWeight: '55kg / 80kg bales',
-    pieceCount: '~220-250 pieces (55kg)',
-    origin: 'GCC & Europe Streams',
-    description: 'High-turnover summer t-shirts in great wearable condition. Pop culture graphics, sports prints, and plain basics.',
-    videoUrl: VIDEO_ASSETS.baling,
-    images: [
-      CLIENT_IMAGES.garmentSortingCage,
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.summerColorCart,
-    ],
-    duration: '1:10',
-    location: 'Baling Unit #1',
-    features: ['Fastest selling wholesale item', '100% cotton composition', 'Bright, unfaded colors'],
-  },
-  {
-    id: 'grade-a-tropical-cotton-shirts',
-    categoryId: 'tropical-summer',
-    title: 'Grade A Casual Cotton & Linen Shirts',
-    grade: 'Export Grade A',
-    baleWeight: '55kg bale',
-    pieceCount: '~160-180 pieces',
-    origin: 'Europe & GCC',
-    description: 'Men short and long sleeve casual button-down shirts suited for hot climates. Checked, striped, and plain styles.',
-    videoUrl: VIDEO_ASSETS.grading,
-    images: [
-      CLIENT_IMAGES.garmentSortingCage,
-      CLIENT_IMAGES.summerColorCart,
-      CLIENT_IMAGES.balesWarehouseStack,
-    ],
-    duration: '0:52',
-    location: 'Grading Floor A',
-    features: ['Breathable lightweight cotton', 'All buttons attached', 'Varied sizing mix (M, L, XL)'],
-  },
-  {
-    id: 'grade-a-summer-shorts-cargo',
-    categoryId: 'tropical-summer',
-    title: 'Grade A Mens Cargo & Denim Shorts',
-    grade: 'Export Grade A',
-    baleWeight: '55kg bale',
-    pieceCount: '~120-135 pieces',
-    origin: 'USA & Australia',
-    description: 'Denim jorts, multi-pocket cargo shorts, and chino shorts. Durable fabrics tailored for daily wear.',
-    videoUrl: null, // Photo gallery arrival
-    images: [
-      CLIENT_IMAGES.summerColorCart,
-      CLIENT_IMAGES.garmentSortingCage,
-      CLIENT_IMAGES.balesWarehouseStack,
-    ],
-    duration: null,
-    location: 'Sharjah Sorting & Packing Bay',
-    features: ['Sturdy functional zippers', 'High cargo demand in West Africa', 'Reinforced stitching'],
-  },
-  {
-    id: 'grade-a-tropical-ladies-mix',
-    categoryId: 'tropical-summer',
-    title: 'Grade A Tropical Ladies Wear Mix',
-    grade: 'Export Grade A',
-    baleWeight: '55kg bale',
-    pieceCount: '~170-190 pieces',
-    origin: 'Europe & Australia',
-    description: 'Diverse combination of ladies skirts, light summer blouses, capri pants, and day dresses.',
-    videoUrl: VIDEO_ASSETS.sorting,
-    images: [
-      CLIENT_IMAGES.summerColorCart,
-      CLIENT_IMAGES.fashionLaceSilkCart,
-      CLIENT_IMAGES.garmentSortingCage,
-    ],
-    duration: '0:50',
-    location: 'Facility Conveyor Line',
-    features: ['Vibrant African market colors', 'Comfortable cotton & rayon', 'High resale profit margin'],
-  },
-
-  // 3. USED SHOES & SNEAKERS
-  {
-    id: 'shoes-athletic-running-sneakers',
-    categoryId: 'shoes-footwear',
-    title: 'Paired Athletic & Running Sneakers',
-    grade: 'Grade A Paired',
-    baleWeight: '25kg transparent sack',
-    pieceCount: '~25-30 pairs per sack',
-    origin: 'USA, UK & Europe',
-    description: 'Top athletic brand running, basketball, and lifestyle trainers. Clean outsoles, tied together in pairs with laces intact.',
-    videoUrl: VIDEO_ASSETS.grading,
-    images: [
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.garmentSortingCage,
-      CLIENT_IMAGES.summerColorCart,
-    ],
-    duration: '1:15',
-    location: 'Shoe Division Unit 3',
-    features: ['Clean air soles & grips', 'Zero un-paired singles', 'Branded sneaker proportion > 80%'],
-  },
-  {
-    id: 'shoes-mens-leather-formal',
-    categoryId: 'shoes-footwear',
-    title: 'Mens Formal Leather Oxfords & Loafers',
-    grade: 'Grade A Paired',
-    baleWeight: '25kg sack',
-    pieceCount: '~22-26 pairs per sack',
-    origin: 'UK & Italy',
-    description: 'Genuine leather business shoes, brogues, and dress loafers. Well-maintained heels, clean uppers, and solid soles.',
-    videoUrl: VIDEO_ASSETS.sorting,
-    images: [
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.garmentSortingCage,
-    ],
-    duration: '0:58',
-    location: 'Specialty Footwear Bay',
-    features: ['Genuine leather construction', 'Good heel & sole condition', 'Popular sizes 41 to 45 EUR'],
-  },
-  {
-    id: 'shoes-casual-canvas-slipon',
-    categoryId: 'shoes-footwear',
-    title: 'Casual Canvas, Skate & Slip-On Shoes',
-    grade: 'Grade A/B Paired',
-    baleWeight: '25kg sack',
-    pieceCount: '~30-35 pairs per sack',
-    origin: 'USA & Australia',
-    description: 'Trendy skate shoes, low-top canvas sneakers, and slip-on espadrilles. Highly popular for youth resale markets.',
-    videoUrl: null, // New design photo arrival
-    images: [
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.summerColorCart,
-    ],
-    duration: null,
-    location: 'Sorting Line 2',
-    features: ['Rubber vulcanized soles', 'Clean insoles', 'Lightweight for economical freight'],
-  },
-
-  // 4. VINTAGE & STREETWEAR
-  {
-    id: 'vintage-90s-heavy-graphic-tees',
-    categoryId: 'vintage-streetwear',
-    title: 'Vintage 90s Single-Stitch Graphic Tees',
-    grade: 'Curated Premium',
-    baleWeight: '35kg specialty box',
-    pieceCount: '~100-115 pieces',
-    origin: 'USA Collections',
-    description: 'Authentic 90s vintage t-shirts featuring rock bands, motorsports, collegiate athletics, and vintage movie graphics.',
-    videoUrl: VIDEO_ASSETS.clientShowcase,
-    images: [
-      CLIENT_IMAGES.garmentSortingCage,
-      CLIENT_IMAGES.fashionLaceSilkCart,
-      CLIENT_IMAGES.balesWarehouseStack,
-    ],
-    duration: '0:55',
-    location: 'Vintage Curation Room',
-    features: ['Authentic single stitch & fades', 'High collector valuation', 'Screen-printed heavy cotton'],
-  },
-  {
-    id: 'vintage-heavyweight-workwear-jackets',
-    categoryId: 'vintage-streetwear',
-    title: 'Vintage Canvas & Workwear Jackets',
-    grade: 'Curated Premium',
-    baleWeight: '45kg bale',
-    pieceCount: '~35-42 pieces',
-    origin: 'USA & Europe',
-    description: 'Heavy duck canvas work jackets, chore coats, and insulated barn jackets with natural distressing and brass hardware.',
-    videoUrl: VIDEO_ASSETS.grading,
-    images: [
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.garmentSortingCage,
-    ],
-    duration: '1:10',
-    location: 'Vintage Floor B',
-    features: ['Rugged heavy canvas', 'Heavy duty brass zippers', 'Top trend in boutique retail'],
-  },
-  {
-    id: 'vintage-retro-denim-jackets',
-    categoryId: 'vintage-streetwear',
-    title: 'Vintage Retro Denim & Trucker Jackets',
-    grade: 'Curated Premium',
-    baleWeight: '45kg bale',
-    pieceCount: '~40-50 pieces',
-    origin: 'USA & Western Europe',
-    description: 'Classic trucker denim jackets with stonewash, acid wash, and raw indigo finishes. All metal shank buttons intact.',
-    videoUrl: VIDEO_ASSETS.baling,
-    images: [
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.garmentSortingCage,
-      CLIENT_IMAGES.fashionLaceSilkCart,
-    ],
-    duration: '0:50',
-    location: 'Baling Room #3',
-    features: ['Classic vintage washes', 'Heavyweight authentic denim', 'Timeless unisex styling'],
-  },
-
-  // 5. BAGS & ACCESSORIES
-  {
-    id: 'bags-ladies-leather-handbags',
-    categoryId: 'bags-accessories',
-    title: 'Grade A Ladies Fashion Handbags & Totes',
-    grade: 'Export Grade A',
-    baleWeight: '30kg clear sack',
-    pieceCount: '~35-45 bags per sack',
-    origin: 'Europe & GCC',
-    description: 'Crossbody bags, shoulder bags, and spacious shopping totes. Tested zippers, clean interior linings, sturdy handles.',
-    videoUrl: VIDEO_ASSETS.sorting,
-    images: [
-      CLIENT_IMAGES.fashionLaceSilkCart,
-      CLIENT_IMAGES.summerColorCart,
-      CLIENT_IMAGES.balesWarehouseStack,
-    ],
-    duration: '0:45',
-    location: 'Accessories Dept.',
-    features: ['Inspected hardware & zippers', 'Clean lining with zero residue', 'Designer & leather blend'],
-  },
-  {
-    id: 'bags-backpacks-school-travel',
-    categoryId: 'bags-accessories',
-    title: 'Grade A Travel Backpacks & Daypacks',
-    grade: 'Export Grade A',
-    baleWeight: '30kg sack',
-    pieceCount: '~30-38 bags per sack',
-    origin: 'Europe & USA',
-    description: 'Multi-compartment nylon backpacks, student daypacks, and travel carry bags with padded shoulder straps.',
-    videoUrl: null, // Photo gallery arrival
-    images: [
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.garmentSortingCage,
-    ],
-    duration: null,
-    location: 'Logistics Bay',
-    features: ['High back-to-school demand', 'Heavy duty nylon & polyester', 'Padded laptop sleeves'],
-  },
-  {
-    id: 'accessories-genuine-leather-belts',
-    categoryId: 'bags-accessories',
-    title: 'Assorted Genuine Leather Belts',
-    grade: 'Export Grade A',
-    baleWeight: '25kg bundle',
-    pieceCount: '~120-140 pieces',
-    origin: 'UK & Western Europe',
-    description: 'Men and women genuine leather belts in black, brown, and tan. Sturdy metal buckles and clean edges.',
-    videoUrl: VIDEO_ASSETS.baling,
-    images: [
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.garmentSortingCage,
-    ],
-    duration: '0:40',
-    location: 'Packing Station',
-    features: ['Real leather proportion > 90%', 'Tested buckle mechanisms', 'Fast wholesale turnaround'],
-  },
-
-  // 6. WINTER OUTERWEAR
-  {
-    id: 'winter-puffer-down-jackets',
-    categoryId: 'winter-outerwear',
-    title: 'Grade A Down & Puffer Winter Jackets',
-    grade: 'Grade A & B',
-    baleWeight: '45kg waterproof bale',
-    pieceCount: '~35-45 pieces',
-    origin: 'UK & Canada',
-    description: 'Thermal insulated winter parkas and down jackets. Heavy water-repellent shells, hood trims, and smooth zippers.',
-    videoUrl: VIDEO_ASSETS.baling,
-    images: [
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.garmentSortingCage,
-    ],
-    duration: '1:08',
-    location: 'Winter Sorting Hub',
-    features: ['High thermal insulation', 'Waterproof baling wrap', 'Sought after in cold regions'],
-  },
-  {
-    id: 'winter-fleece-hoodies-knit',
-    categoryId: 'winter-outerwear',
-    title: 'Grade A Fleece Pullovers & Heavy Hoodies',
-    grade: 'Export Grade A',
-    baleWeight: '55kg bale',
-    pieceCount: '~70-85 pieces',
-    origin: 'Europe & USA',
-    description: 'Warm fleece zip jackets, heavyweight cotton hoodies, and knit sweaters. Soft feel with zero shrinkage.',
-    videoUrl: VIDEO_ASSETS.grading,
-    images: [
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.garmentSortingCage,
-    ],
-    duration: '0:54',
-    location: 'Inspection Bay B',
-    features: ['Thick brushed cotton fleece', 'Ribbed cuffs & hems', 'Excellent year-round demand'],
-  },
-
-  // 7. COTTON RECYCLING & WIPERS
-  {
-    id: 'recycling-white-cotton-wipers',
-    categoryId: 'cotton-recycling',
-    title: '100% White Cotton T-Shirt Industrial Wipers',
-    grade: 'Industrial Recycled',
-    baleWeight: '10kg polybag / 100kg bale',
-    pieceCount: 'Cut 40x40cm pieces',
-    origin: 'Processed at UAE Facility',
-    description: 'Bleached and washed pure white cotton wipers cut to uniform wiping size. Free of buttons, snaps, and zippers.',
-    videoUrl: VIDEO_ASSETS.sorting,
-    images: [
-      CLIENT_IMAGES.cottonTowelsWipers,
-      CLIENT_IMAGES.balesWarehouseStack,
-      CLIENT_IMAGES.garmentSortingCage,
-    ],
-    duration: '0:45',
-    location: 'Recycling Processing Plant',
-    features: ['Lint-free & super absorbent', 'Ideal for marine, aviation, workshops', '100% metal-free checked'],
-  },
-];
+import { useCatalogue } from '@/hooks/useCatalogue';
+import { getStockState } from '@/lib/catalogueApi';
 
 export default function Catalogue() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const [copiedLink, setCopiedLink] = useState(false);
   const [categoryCopied, setCategoryCopied] = useState(false);
   const [activeMediaTab, setActiveMediaTab] = useState('video'); // 'video' | 'images'
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const videoRef = useRef(null);
   const { toast } = useToast();
+  const { products: catalogueProducts, categories: catalogueCategories, loading: catalogueLoading } = useCatalogue();
 
-  // Active Category from URL search params (?category=...)
-  const activeCategoryId = searchParams.get('category') || 'all';
+  // Draft filters (only applied after the user presses Apply Filters)
+  const [draftCategoryId, setDraftCategoryId] = useState('all');
+  const [draftGrade, setDraftGrade] = useState('all');
+  const [draftOrigin, setDraftOrigin] = useState('all');
+  const [draftStock, setDraftStock] = useState('all');
+  const [draftMedia, setDraftMedia] = useState('all');
+  const [draftSort, setDraftSort] = useState('default');
+
+  // Applied filters (drive the visible product list)
+  const [appliedFilters, setAppliedFilters] = useState({
+    grade: 'all',
+    origin: 'all',
+    stock: 'all',
+    media: 'all',
+    sort: 'default',
+  });
+  const [visibleCount, setVisibleCount] = useState(9);
+
+  // Active Category from URL search params (?category=...) — set by Apply Filters or shared category links
+  const rawCategoryId = searchParams.get('category') || 'all';
+  const activeCategoryId =
+    rawCategoryId !== 'all' && catalogueCategories.length > 0 && !catalogueCategories.some((c) => c.id === rawCategoryId)
+      ? 'all'
+      : rawCategoryId;
+
+  // Keep the category selection in sync with the URL
+  useEffect(() => {
+    setDraftCategoryId(activeCategoryId);
+  }, [activeCategoryId]);
 
   // Read ?item= or ?product= or ?reel= from URL
   const activeItemId = searchParams.get('item') || searchParams.get('product') || searchParams.get('reel');
 
   // Handle SEO Meta tags
   useEffect(() => {
-    const activeCatObj = CATALOGUE_CATEGORIES.find((c) => c.id === activeCategoryId);
+    const activeCatObj = catalogueCategories.find((c) => c.id === activeCategoryId);
     const categoryName = activeCatObj ? `${activeCatObj.label} | ` : '';
     const title = `${categoryName}Wholesale Product Catalogue & Videos | Usman Global F.Z.C.`;
-    const description = 'Browse wholesale product catalogue with live video reels and latest design photo arrivals for Cream Grade, Tropical Mix, Paired Shoes, Vintage, and Bales exported worldwide from Sharjah, UAE.';
+    const description = 'Browse the Usman Global catalogue with live product videos for Arabic and Kuwaiti dresses, abayas, scarves, party dresses, girls dresses and cotton nightwear.';
     document.title = title;
 
     const setMeta = (selector, attr, value, content) => {
@@ -555,28 +102,85 @@ export default function Catalogue() {
   // Deep Link handling: Sync active item in URL with selectedProduct modal
   useEffect(() => {
     if (activeItemId) {
-      const matched = CATALOGUE_PRODUCTS.find((p) => p.id === activeItemId);
+      const matched = catalogueProducts.find((p) => p.id === activeItemId);
       if (matched) {
         setSelectedProduct(matched);
         // Default to video if available, else images
         setActiveMediaTab(matched.videoUrl ? 'video' : 'images');
         setActiveImageIndex(0);
+        setIsMuted(true);
       }
     } else {
       setSelectedProduct(null);
     }
-  }, [activeItemId]);
+  }, [activeItemId, catalogueProducts]);
 
-  // Set category filter in URL
-  const handleSelectCategory = (catId) => {
+  // Autoplay the video when the popup opens or the video tab is selected
+  useEffect(() => {
+    if (!selectedProduct || activeMediaTab !== 'video' || !selectedProduct.videoUrl) return;
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = isMuted;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        if (!video.muted) {
+          video.muted = true;
+          setIsMuted(true);
+          video.play().catch(() => {});
+        }
+      });
+    }
+  }, [selectedProduct, activeMediaTab]);
+
+  // Reset the 9-product view limit when applied filters change
+  useEffect(() => {
+    setVisibleCount(9);
+  }, [activeCategoryId, searchQuery, appliedFilters]);
+
+  // Apply the selected category and filters together
+  const handleApplyFilters = () => {
+    setAppliedFilters({
+      grade: draftGrade,
+      origin: draftOrigin,
+      stock: draftStock,
+      media: draftMedia,
+      sort: draftSort,
+    });
     const nextParams = new URLSearchParams(searchParams);
-    if (catId === 'all') {
+    if (draftCategoryId === 'all') {
       nextParams.delete('category');
     } else {
-      nextParams.set('category', catId);
+      nextParams.set('category', draftCategoryId);
     }
     setSearchParams(nextParams, { replace: false });
   };
+
+  const resetAllFilters = () => {
+    setDraftCategoryId('all');
+    setDraftGrade('all');
+    setDraftOrigin('all');
+    setDraftStock('all');
+    setDraftMedia('all');
+    setDraftSort('default');
+    setAppliedFilters({ grade: 'all', origin: 'all', stock: 'all', media: 'all', sort: 'default' });
+    setSearchQuery('');
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('category');
+    setSearchParams(nextParams, { replace: false });
+  };
+
+  const activeFilterCount =
+    [appliedFilters.grade, appliedFilters.origin, appliedFilters.stock, appliedFilters.media].filter((value) => value !== 'all').length +
+    (appliedFilters.sort !== 'default' ? 1 : 0);
+  const hasActiveFilters = activeCategoryId !== 'all' || !!searchQuery || activeFilterCount > 0;
+  const hasPendingChanges =
+    draftCategoryId !== activeCategoryId ||
+    draftGrade !== appliedFilters.grade ||
+    draftOrigin !== appliedFilters.origin ||
+    draftStock !== appliedFilters.stock ||
+    draftMedia !== appliedFilters.media ||
+    draftSort !== appliedFilters.sort;
 
   // Open single product video/photo modal and update URL
   const handleOpenProduct = (product, initialTab) => {
@@ -584,12 +188,13 @@ export default function Catalogue() {
     const tabToUse = initialTab || (product.videoUrl ? 'video' : 'images');
     setActiveMediaTab(tabToUse);
     setActiveImageIndex(0);
+    setIsMuted(true);
 
+    // Keep the current category/filter view unchanged when opening a product
     const nextParams = new URLSearchParams(searchParams);
     nextParams.set('item', product.id);
-    if (product.categoryId) {
-      nextParams.set('category', product.categoryId);
-    }
+    nextParams.delete('product');
+    nextParams.delete('reel');
     setSearchParams(nextParams, { replace: false });
   };
 
@@ -604,10 +209,9 @@ export default function Catalogue() {
   };
 
   // Construct absolute URL for single product
-  const getProductShareUrl = (productId, categoryId) => {
+  const getProductShareUrl = (productId) => {
     const base = window.location.origin + window.location.pathname;
-    const catQuery = categoryId ? `category=${encodeURIComponent(categoryId)}&` : '';
-    return `${base}?${catQuery}item=${encodeURIComponent(productId)}`;
+    return `${base}?item=${encodeURIComponent(productId)}`;
   };
 
   // Construct absolute URL for category
@@ -714,26 +318,57 @@ export default function Catalogue() {
     window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
   };
 
+  const gradeOptions = useMemo(() => {
+    return [...new Set(catalogueProducts.map((p) => p.grade).filter(Boolean))].sort();
+  }, [catalogueProducts]);
+
+  const originOptions = useMemo(() => {
+    return [...new Set(catalogueProducts.map((p) => p.origin).filter(Boolean))].sort();
+  }, [catalogueProducts]);
+
   // Filtered products list
   const filteredProducts = useMemo(() => {
-    return CATALOGUE_PRODUCTS.filter((prod) => {
-      // Category filter
+    const q = searchQuery.toLowerCase().trim();
+    const filtered = catalogueProducts.filter((prod) => {
       const matchesCategory = activeCategoryId === 'all' || prod.categoryId === activeCategoryId;
 
-      // Search query filter
-      const q = searchQuery.toLowerCase().trim();
-      const matchesSearch = !q ||
-        prod.title.toLowerCase().includes(q) ||
-        prod.grade.toLowerCase().includes(q) ||
-        prod.description.toLowerCase().includes(q) ||
-        prod.origin.toLowerCase().includes(q);
+      const matchesSearch =
+        !q ||
+        [prod.title, prod.grade, prod.description, prod.origin, prod.location, ...(prod.features || [])]
+          .filter(Boolean)
+          .some((value) => String(value).toLowerCase().includes(q));
 
-      return matchesCategory && matchesSearch;
+      const matchesGrade = appliedFilters.grade === 'all' || prod.grade === appliedFilters.grade;
+      const matchesOrigin = appliedFilters.origin === 'all' || prod.origin === appliedFilters.origin;
+      const matchesStock = appliedFilters.stock === 'all' || getStockState(prod) === appliedFilters.stock;
+
+      const hasVideo = !!prod.videoUrl;
+      const hasImages = Array.isArray(prod.images) && prod.images.length > 0;
+      const matchesMedia =
+        appliedFilters.media === 'all' ||
+        (appliedFilters.media === 'video' && hasVideo) ||
+        (appliedFilters.media === 'images' && hasImages) ||
+        (appliedFilters.media === 'both' && hasVideo && hasImages);
+
+      return matchesCategory && matchesSearch && matchesGrade && matchesOrigin && matchesStock && matchesMedia;
     });
-  }, [activeCategoryId, searchQuery]);
+
+    if (appliedFilters.sort === 'title-az') {
+      return [...filtered].sort((a, b) => String(a.title).localeCompare(String(b.title)));
+    }
+    if (appliedFilters.sort === 'stock-high') {
+      return [...filtered].sort((a, b) => Number(b.stock || 0) - Number(a.stock || 0));
+    }
+    if (appliedFilters.sort === 'stock-low') {
+      return [...filtered].sort((a, b) => Number(a.stock || 0) - Number(b.stock || 0));
+    }
+    return filtered;
+  }, [activeCategoryId, searchQuery, appliedFilters, catalogueProducts]);
+
+  const visibleProducts = filteredProducts.slice(0, visibleCount);
 
   // Current active category object
-  const currentCategoryObj = CATALOGUE_CATEGORIES.find((c) => c.id === activeCategoryId);
+  const currentCategoryObj = catalogueCategories.find((c) => c.id === activeCategoryId);
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
@@ -798,12 +433,9 @@ export default function Catalogue() {
                       <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
                       Categories
                     </span>
-                    {(activeCategoryId !== 'all' || searchQuery) && (
+                    {(hasActiveFilters || hasPendingChanges) && (
                       <button
-                        onClick={() => {
-                          handleSelectCategory('all');
-                          setSearchQuery('');
-                        }}
+                        onClick={resetAllFilters}
                         className="text-[11px] text-primary hover:underline font-semibold"
                       >
                         Reset All
@@ -814,9 +446,9 @@ export default function Catalogue() {
                   <div className="space-y-1">
                     {/* All Categories Option */}
                     <button
-                      onClick={() => handleSelectCategory('all')}
+                      onClick={() => setDraftCategoryId('all')}
                       className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                        activeCategoryId === 'all'
+                        draftCategoryId === 'all'
                           ? 'bg-slate-900 text-white shadow-sm'
                           : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                       }`}
@@ -826,20 +458,20 @@ export default function Catalogue() {
                         All Commodities
                       </span>
                       <span className={`text-[11px] px-2 py-0.5 rounded-full ${
-                        activeCategoryId === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                        draftCategoryId === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
                       }`}>
-                        {CATALOGUE_PRODUCTS.length}
+                        {catalogueProducts.length}
                       </span>
                     </button>
 
                     {/* Category List */}
-                    {CATALOGUE_CATEGORIES.map((cat) => {
-                      const count = CATALOGUE_PRODUCTS.filter((p) => p.categoryId === cat.id).length;
-                      const isActive = activeCategoryId === cat.id;
+                    {catalogueCategories.map((cat) => {
+                      const count = catalogueProducts.filter((p) => p.categoryId === cat.id).length;
+                      const isActive = draftCategoryId === cat.id;
                       return (
                         <button
                           key={cat.id}
-                          onClick={() => handleSelectCategory(cat.id)}
+                          onClick={() => setDraftCategoryId(cat.id)}
                           className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all text-left ${
                             isActive
                               ? 'bg-primary text-primary-foreground shadow-sm'
@@ -856,6 +488,109 @@ export default function Catalogue() {
                       );
                     })}
                   </div>
+                </div>
+
+                {/* Advanced Filters */}
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                      <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
+                      Filters
+                    </span>
+                    {activeFilterCount > 0 && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                        {activeFilterCount} active
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">Grade / Quality</label>
+                    <select
+                      value={draftGrade}
+                      onChange={(e) => setDraftGrade(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
+                    >
+                      <option value="all">All Grades</option>
+                      {gradeOptions.map((grade) => (
+                        <option key={grade} value={grade}>{grade}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">Origin</label>
+                    <select
+                      value={draftOrigin}
+                      onChange={(e) => setDraftOrigin(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
+                    >
+                      <option value="all">All Origins</option>
+                      {originOptions.map((origin) => (
+                        <option key={origin} value={origin}>{origin}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">Stock Availability</label>
+                    <select
+                      value={draftStock}
+                      onChange={(e) => setDraftStock(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
+                    >
+                      <option value="all">All Stock</option>
+                      <option value="in">In Stock</option>
+                      <option value="low">Low Stock</option>
+                      <option value="out">Out of Stock</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">Media Type</label>
+                    <select
+                      value={draftMedia}
+                      onChange={(e) => setDraftMedia(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
+                    >
+                      <option value="all">All Media</option>
+                      <option value="video">Has Video</option>
+                      <option value="images">Has Photos</option>
+                      <option value="both">Video + Photos</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">Sort By</label>
+                    <select
+                      value={draftSort}
+                      onChange={(e) => setDraftSort(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:border-primary outline-none"
+                    >
+                      <option value="default">Recommended</option>
+                      <option value="title-az">Title A to Z</option>
+                      <option value="stock-high">Stock High to Low</option>
+                      <option value="stock-low">Stock Low to High</option>
+                    </select>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleApplyFilters}
+                    className={`w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold transition-all ${
+                      hasPendingChanges
+                        ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm'
+                        : 'bg-slate-900 text-white hover:bg-slate-800'
+                    }`}
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    Apply Filters
+                  </button>
+                  {hasPendingChanges && (
+                    <p className="text-[10px] text-amber-600 font-semibold text-center leading-snug">
+                      You changed a filter. Press Apply Filters to update the products.
+                    </p>
+                  )}
                 </div>
 
                 {/* Dedicated Share Box For Active Category */}
@@ -929,19 +664,22 @@ export default function Catalogue() {
                   )}
                 </div>
 
-                {/* Empty State */}
-                {filteredProducts.length === 0 ? (
+                {/* Loading / Empty State */}
+                {catalogueLoading ? (
+                  <div className="flex items-center justify-center py-20 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <div className="w-8 h-8 border-4 border-slate-200 border-t-primary rounded-full animate-spin" />
+                  </div>
+                ) : filteredProducts.length === 0 ? (
                   <div className="text-center py-20 bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
                     <Package className="w-12 h-12 text-slate-400 mx-auto mb-3" />
                     <h3 className="text-lg font-bold font-playfair text-slate-900 mb-1">No products match your search</h3>
                     <p className="text-slate-500 text-xs max-w-sm mx-auto mb-5">
-                      No commodities found for "{searchQuery}". Try clearing your search term or selecting another category.
+                      {searchQuery
+                        ? `No commodities found for "${searchQuery}". Try clearing your search or changing the filters.`
+                        : 'No commodities match the selected filters. Try clearing a filter or selecting another category.'}
                     </p>
                     <button
-                      onClick={() => {
-                        setSearchQuery('');
-                        handleSelectCategory('all');
-                      }}
+                      onClick={resetAllFilters}
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-semibold text-xs transition-colors"
                     >
                       <RotateCcw className="w-3.5 h-3.5" /> Reset Filters
@@ -949,8 +687,9 @@ export default function Catalogue() {
                   </div>
                 ) : (
                   /* Products Grid */
+                  <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                    {filteredProducts.map((prod, i) => {
+                    {visibleProducts.map((prod, i) => {
                       const hasVideo = !!prod.videoUrl;
                       const hasImages = prod.images && prod.images.length > 0;
                       const primaryThumbnail = prod.thumbnail || (hasImages ? prod.images[0] : '');
@@ -1036,6 +775,16 @@ export default function Catalogue() {
                                   <span className="font-medium text-slate-800">Origin:</span>
                                   <span className="truncate max-w-[140px] text-slate-700">{prod.origin}</span>
                                 </div>
+                                <div className="flex items-center justify-between text-slate-500">
+                                  <span className="font-medium text-slate-800">Stock:</span>
+                                  {getStockState(prod) === 'out' ? (
+                                    <span className="font-bold text-rose-600">Out of Stock</span>
+                                  ) : getStockState(prod) === 'low' ? (
+                                    <span className="font-semibold text-amber-600">Low Stock ({prod.stock})</span>
+                                  ) : (
+                                    <span className="font-semibold text-emerald-600">{prod.stock} Available</span>
+                                  )}
+                                </div>
                               </div>
 
                               {/* Description */}
@@ -1077,6 +826,21 @@ export default function Catalogue() {
                       );
                     })}
                   </div>
+
+                  {filteredProducts.length > visibleCount && (
+                    <div className="flex flex-col items-center gap-2 pt-2">
+                      <button
+                        onClick={() => setVisibleCount((prev) => prev + 9)}
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 hover:border-primary/50 hover:bg-slate-50 transition-all shadow-sm"
+                      >
+                        Show More Products ({filteredProducts.length - visibleCount} remaining)
+                      </button>
+                      <span className="text-[11px] text-slate-500">
+                        Showing {visibleProducts.length} of {filteredProducts.length} products
+                      </span>
+                    </div>
+                  )}
+                  </>
                 )}
               </div>
             </div>
@@ -1138,7 +902,7 @@ export default function Catalogue() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 15 }}
                 transition={{ duration: 0.25 }}
-                className="relative w-full max-w-5xl bg-slate-950/95 border border-white/15 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row backdrop-blur-2xl max-h-[92vh] md:max-h-[880px]"
+                className="relative w-full max-w-5xl bg-slate-950/95 border border-white/15 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row backdrop-blur-2xl max-h-[92vh] md:h-[min(86vh,820px)]"
               >
                 {/* Close Button */}
                 <button
@@ -1150,7 +914,7 @@ export default function Catalogue() {
                 </button>
 
                 {/* LEFT SIDE: MEDIA VIEWER (SWITCH BETWEEN VIDEO REEL AND DESIGN PHOTOS) */}
-                <div className="relative w-full md:w-[480px] shrink-0 bg-black flex flex-col items-center justify-center overflow-hidden aspect-[480/848] max-h-[60vh] md:max-h-[848px]">
+                <div className="relative w-full md:w-auto md:h-full shrink-0 bg-black flex flex-col items-center justify-center overflow-hidden aspect-[480/848] max-h-[50vh] md:max-h-full">
                   
                   {/* TOP MEDIA SWITCHER TAB (IF PRODUCT HAS BOTH VIDEO AND PHOTOS) */}
                   <div className="absolute top-3 left-3 right-3 z-30 flex items-center justify-between gap-2">
@@ -1196,24 +960,14 @@ export default function Catalogue() {
                         ref={videoRef}
                         key={selectedProduct.videoUrl}
                         src={selectedProduct.videoUrl}
-                        width="480"
-                        height="848"
-                        className="w-full h-full max-w-[480px] max-h-[848px] object-contain"
+                        className="w-full h-full object-contain"
                         autoPlay
                         loop
                         playsInline
+                        preload="auto"
                         muted={isMuted}
                         controls
                       />
-
-                      {/* Sound Toggle Button */}
-                      <button
-                        onClick={() => setIsMuted(!isMuted)}
-                        className="absolute bottom-3 right-3 z-20 w-8 h-8 rounded-full bg-black/70 hover:bg-black text-white transition-all flex items-center justify-center border border-white/20 hover:scale-105"
-                        title={isMuted ? 'Unmute' : 'Mute'}
-                      >
-                        {isMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
-                      </button>
                     </div>
                   )}
 
@@ -1290,7 +1044,7 @@ export default function Catalogue() {
               </div>
 
               {/* RIGHT SIDE: PRODUCT DETAILS & SHARE WIDGETS */}
-              <div className="flex-1 min-w-0 p-6 sm:p-7 flex flex-col justify-between text-white overflow-y-auto">
+              <div className="flex-1 min-w-0 min-h-0 p-6 sm:p-7 flex flex-col justify-between text-white overflow-y-auto">
                 <div>
                   {/* Origin tag */}
                   <div className="flex items-center gap-2 text-[11px] text-accent font-semibold uppercase tracking-wider mb-2">

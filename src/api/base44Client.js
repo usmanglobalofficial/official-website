@@ -1,7 +1,22 @@
 import { createClient } from '@base44/sdk';
 import { appParams } from '@/lib/app-params';
+import { DEFAULT_CATEGORIES, DEFAULT_PRODUCTS } from '@/lib/catalogueData';
 
 const { appId, token, functionsVersion, appBaseUrl } = appParams;
+
+const SEED_PRODUCT_CATEGORIES = DEFAULT_CATEGORIES.map((cat, index) => ({
+  ...cat,
+  sortOrder: index,
+}));
+
+const SEED_PRODUCTS = DEFAULT_PRODUCTS.map((product, index) => ({
+  ...product,
+  stock: 35 + ((index * 9) % 40),
+  lowStockThreshold: 10,
+  status: 'published',
+  featured: index < 3,
+  sortOrder: index,
+}));
 
 // Create raw Base44 client
 const rawBase44 = createClient({
@@ -167,6 +182,8 @@ function createFallbackEntity(entityName) {
   if (entityName === 'BlogPost') initialSeed = SEED_BLOG_POSTS;
   if (entityName === 'CustomerInquiry') initialSeed = SEED_INQUIRIES;
   if (entityName === 'ContentAuditLog') initialSeed = SEED_AUDIT_LOGS;
+  if (entityName === 'ProductCategory') initialSeed = SEED_PRODUCT_CATEGORIES;
+  if (entityName === 'Product') initialSeed = SEED_PRODUCTS;
 
   return {
     async list(sort = '-created_date', limit = 100) {

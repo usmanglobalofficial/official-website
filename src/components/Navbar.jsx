@@ -7,7 +7,7 @@ import InquiryModal from '@/components/InquiryModal';
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
-  { label: 'Our Products', href: '/#products' },
+  { label: 'Products', href: '/catalogue' },
   { label: 'Sorting & Quality', href: '/#sorting' },
   { label: 'Global Reach', href: '/#global' },
   { label: 'Contact Us', href: '/contact' },
@@ -49,7 +49,7 @@ export default function Navbar() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 group">
               <img
-                src="https://media.base44.com/images/public/69e988326d6c056fafdd45f7/e40d1aefb_UGLOGO-OFFICIAL.png"
+                src="/images/logo.png"
                 alt="Usman Global Logo"
                 className="w-10 h-10 rounded-lg object-contain group-hover:scale-105 transition-transform"
               />

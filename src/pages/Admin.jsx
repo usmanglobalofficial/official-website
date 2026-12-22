@@ -11,6 +11,7 @@ import {
   LogOut,
   ShieldCheck,
   LayoutDashboard,
+  Package,
 } from 'lucide-react';
 import SeoTab from '@/components/admin/SeoTab';
 import BlogPostsTab from '@/components/admin/BlogPostsTab';
@@ -18,11 +19,13 @@ import PageContentTab from '@/components/admin/PageContentTab';
 import AuditLogTab from '@/components/admin/AuditLogTab';
 import SearchPerformanceTab from '@/components/admin/SearchPerformanceTab';
 import InquiriesTab from '@/components/admin/InquiriesTab';
+import ProductsTab from '@/components/admin/ProductsTab';
 import { base44 } from '@/api/base44Client';
 import { AUTH_STORAGE_KEY } from '@/components/admin/AdminLogin';
 
 const TABS = [
   { id: 'inquiries', label: 'Wholesale Inquiries', icon: MessageSquare },
+  { id: 'products', label: 'Products', icon: Package },
   { id: 'blog', label: 'Blog Posts', icon: FileText },
   { id: 'content', label: 'Page Content', icon: Type },
   { id: 'seo', label: 'On-Page SEO', icon: Search },
@@ -140,6 +143,7 @@ export default function Admin() {
         {/* Tab Contents */}
         <div className="transition-all">
           {activeTab === 'inquiries' && <InquiriesTab />}
+          {activeTab === 'products' && <ProductsTab isAdmin={isAdmin} />}
           {activeTab === 'blog' && <BlogPostsTab isAdmin={isAdmin} />}
           {activeTab === 'content' && <PageContentTab />}
           {activeTab === 'seo' && <SeoTab />}

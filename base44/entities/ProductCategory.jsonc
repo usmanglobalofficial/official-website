@@ -1,0 +1,75 @@
+{
+  "name": "ProductCategory",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "Category display name"
+    },
+    "badge": {
+      "type": "string",
+      "description": "Short badge text shown on the category"
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Short category description"
+    },
+    "baleRange": {
+      "type": "string",
+      "description": "Standard bale weight range"
+    },
+    "sortOrder": {
+      "type": "number",
+      "default": 0,
+      "description": "Manual display order"
+    }
+  },
+  "required": [
+    "label"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "content_manager"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "content_manager"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "content_manager"
+          }
+        }
+      ]
+    }
+  }
+}

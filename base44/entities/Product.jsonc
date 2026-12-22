@@ -1,0 +1,146 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Product display name"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly product slug"
+    },
+    "categoryId": {
+      "type": "string",
+      "description": "Linked ProductCategory record id"
+    },
+    "grade": {
+      "type": "string",
+      "description": "Quality grade shown on the product card"
+    },
+    "baleWeight": {
+      "type": "string",
+      "description": "Bale weight or packing size"
+    },
+    "pieceCount": {
+      "type": "string",
+      "description": "Approximate pieces per bale"
+    },
+    "origin": {
+      "type": "string",
+      "description": "Source origin of the stock"
+    },
+    "description": {
+      "type": "string",
+      "description": "Product description"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Bullet points shown in product details"
+    },
+    "videoUrl": {
+      "type": "string",
+      "description": "Product video reel URL"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Design photo gallery URLs"
+    },
+    "thumbnail": {
+      "type": "string",
+      "description": "Card thumbnail URL"
+    },
+    "duration": {
+      "type": "string",
+      "description": "Video duration, for example 0:45"
+    },
+    "location": {
+      "type": "string",
+      "description": "Facility or yard location"
+    },
+    "stock": {
+      "type": "number",
+      "default": 0,
+      "description": "Available stock in bales or units"
+    },
+    "lowStockThreshold": {
+      "type": "number",
+      "default": 10,
+      "description": "Stock level that triggers a low stock warning"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft"
+      ],
+      "default": "published",
+      "description": "Published products are visible on the website catalogue"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show first in the catalogue sorting"
+    },
+    "sortOrder": {
+      "type": "number",
+      "default": 0,
+      "description": "Manual display order"
+    }
+  },
+  "required": [
+    "title",
+    "categoryId"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "content_manager"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "content_manager"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "content_manager"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,62 +1,21 @@
 import { motion } from 'framer-motion';
-import { Shirt, Footprints, Gamepad2, ShoppingBag, Sparkles, Recycle, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Play, Images, Package, Loader2 } from 'lucide-react';
 import { useSiteContent } from '@/hooks/useSiteContent';
-
-const products = [
-  {
-    icon: Shirt,
-    title: 'Used Clothes',
-    desc: 'Sorted by quality: Cream (premium), Export A, B, C grades. Packed in bales, ready for resale worldwide.',
-    color: 'bg-blue-50 text-blue-600',
-    border: 'hover:border-blue-200',
-    img: '/images/products/ug-image-1.jpg',
-  },
-  {
-    icon: Footprints,
-    title: 'Used Shoes',
-    desc: 'Vintage, Cream, Export A/B/C grades. Securely packed for wholesale buyers across the globe.',
-    color: 'bg-amber-50 text-amber-600',
-    border: 'hover:border-amber-200',
-    img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=250&fit=crop',
-  },
-  {
-    icon: Gamepad2,
-    title: 'Used Toys',
-    desc: 'Affordable, quality hard and soft toys. Export A grade, packed in cartons, perfect for resale markets.',
-    color: 'bg-rose-50 text-rose-600',
-    border: 'hover:border-rose-200',
-    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop',
-  },
-  {
-    icon: ShoppingBag,
-    title: 'Handbags & Belts',
-    desc: 'Carefully sorted branded and unbranded items. Only Export A grade, professionally packed in sacks.',
-    color: 'bg-purple-50 text-purple-600',
-    border: 'hover:border-purple-200',
-    img: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=250&fit=crop',
-  },
-  {
-    icon: Sparkles,
-    title: 'Vintage Clothes',
-    desc: 'Unique vintage pieces with character. Premium quality sorted into Cream and Export A grades.',
-    color: 'bg-teal-50 text-teal-600',
-    border: 'hover:border-teal-200',
-    img: '/images/products/ug-image-5.jpg',
-  },
-  {
-    icon: Recycle,
-    title: 'Recycling',
-    desc: 'Processed recycled cotton — eco-friendly material ideal for industrial cleaning applications.',
-    color: 'bg-green-50 text-green-600',
-    border: 'hover:border-green-200',
-    img: '/images/products/ug-image-3.jpg',
-  },
-];
+import { useCatalogue } from '@/hooks/useCatalogue';
 
 export default function ProductsSection() {
   const { getContent } = useSiteContent();
-  const heading = getContent('products', 'heading', 'Wholesale Used Clothing, Shoes, Bags & More');
-  const bodyText = getContent('products', 'body_text', 'Source professionally sorted used clothing bales, used shoes, handbags, belts, toys, vintage apparel and recyclable textiles in grades matched to the needs of different wholesale and resale markets.');
+  const { products, categories, loading } = useCatalogue();
+  const heading = getContent('products', 'heading', 'Our Product Catalogue');
+  const bodyText = getContent(
+    'products',
+    'body_text',
+    'Browse our latest wholesale products. Open any product to watch its video and view designs.'
+  );
+
+  const getCategoryLabel = (categoryId) => categories.find((c) => c.id === categoryId)?.label || '';
+
   return (
     <section id="products" className="py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -68,42 +27,112 @@ export default function ProductsSection() {
         >
           <div className="text-primary font-semibold text-sm uppercase tracking-wider mb-3">Our Product Range</div>
           <h2 className="text-4xl font-bold text-foreground font-playfair mb-4">{heading}</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            {bodyText}
-          </p>
+          <p className="text-muted-foreground max-w-2xl mx-auto">{bodyText}</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((product, i) => (
-            <motion.div
-              key={product.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className={`bg-card rounded-2xl overflow-hidden border border-border ${product.border} hover:shadow-xl transition-all duration-300 group`}
-            >
-              <div className="relative overflow-hidden">
-                <img
-                  src={product.img}
-                  alt={product.title}
-                  className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-              </div>
-              <div className="p-6">
-                <div className={`inline-flex items-center justify-center w-10 h-10 rounded-xl ${product.color} mb-4`}>
-                  <product.icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-foreground mb-2 font-playfair">{product.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4">{product.desc}</p>
-                <a href="#contact" className="inline-flex items-center gap-1 text-primary text-sm font-semibold hover:gap-2 transition-all">
-                  Inquire Now <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {loading ? (
+          <div className="flex items-center justify-center py-16">
+            <Loader2 className="w-8 h-8 text-primary animate-spin" />
+          </div>
+        ) : products.length === 0 ? (
+          <div className="text-center py-16 bg-card rounded-2xl border border-border">
+            <Package className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
+            <p className="text-muted-foreground text-sm">No products added yet.</p>
+          </div>
+        ) : (
+          <>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {products.map((product, i) => {
+                const thumbnail = product.thumbnail || product.images?.[0] || '';
+                const hasVideo = !!product.videoUrl;
+                const categoryLabel = getCategoryLabel(product.categoryId);
+                const productLink = `/catalogue?item=${encodeURIComponent(product.id)}`;
+
+                return (
+                  <motion.div
+                    key={product.id}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: (i % 3) * 0.08 }}
+                    className="bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/40 hover:shadow-xl transition-all duration-300 flex flex-col"
+                  >
+                    <Link to={productLink} className="relative aspect-[4/5] block overflow-hidden bg-slate-100 group">
+                      {thumbnail ? (
+                        <img
+                          src={thumbnail}
+                          alt={product.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <Package className="w-10 h-10 text-slate-300" />
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent" />
+
+                      {product.grade && (
+                        <span className="absolute top-3 left-3 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-black/70 text-white">
+                          {product.grade}
+                        </span>
+                      )}
+                      {hasVideo && (
+                        <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-md bg-primary/90 text-white">
+                          Video
+                        </span>
+                      )}
+
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                          {hasVideo ? <Play className="w-5 h-5 fill-white ml-0.5" /> : <Images className="w-5 h-5" />}
+                        </span>
+                      </div>
+
+                      <div className="absolute bottom-3 left-3 right-3">
+                        {categoryLabel && (
+                          <div className="text-[11px] text-accent font-semibold mb-0.5">{categoryLabel}</div>
+                        )}
+                        <h3 className="text-base font-bold text-white line-clamp-2 leading-snug">{product.title}</h3>
+                      </div>
+                    </Link>
+
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <p className="text-muted-foreground text-sm leading-relaxed line-clamp-2 mb-4">
+                        {product.description}
+                      </p>
+                      <div className="flex items-center gap-2 pt-3 border-t border-border/70">
+                        <Link
+                          to={productLink}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors"
+                        >
+                          {hasVideo ? (
+                            <>
+                              <Play className="w-3.5 h-3.5 fill-current" /> Watch Video &amp; Designs
+                            </>
+                          ) : (
+                            <>
+                              <Images className="w-3.5 h-3.5" /> View Designs
+                            </>
+                          )}
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <div className="text-center mt-10">
+              <Link
+                to="/catalogue"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all text-sm shadow-md"
+              >
+                View Full Catalogue <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

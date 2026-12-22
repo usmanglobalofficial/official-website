@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Globe, Mail, Phone, MapPin, Facebook, Instagram, Linkedin, Music2 } from 'lucide-react';
+import { useCatalogue } from '@/hooks/useCatalogue';
 
 export default function Footer() {
+  const { categories } = useCatalogue();
   return (
     <footer className="bg-slate-950 text-white/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
@@ -10,7 +12,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <img
-                src="https://media.base44.com/images/public/69e988326d6c056fafdd45f7/e40d1aefb_UGLOGO-OFFICIAL.png"
+                src="/images/logo.png"
                 alt="Usman Global Logo"
                 className="w-10 h-10 rounded-lg object-contain"
               />
@@ -48,11 +50,24 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-bold mb-4 font-playfair">Our Products</h4>
             <ul className="space-y-2 text-sm">
-              {['Used Clothes', 'Used Shoes', 'Used Toys', 'Handbags & Belts', 'Vintage Clothes', 'Recycling / Rags'].map(item => (
-                <li key={item}>
-                  <a href="/#products" className="hover:text-primary transition-colors">{item}</a>
+              {categories.length > 0 ? (
+                categories.map((cat) => (
+                  <li key={cat.id}>
+                    <Link to={`/catalogue?category=${encodeURIComponent(cat.id)}`} className="hover:text-primary transition-colors">
+                      {cat.label}
+                    </Link>
+                  </li>
+                ))
+              ) : (
+                <li>
+                  <Link to="/catalogue" className="hover:text-primary transition-colors">View Catalogue</Link>
                 </li>
-              ))}
+              )}
+              <li>
+                <Link to="/catalogue" className="hover:text-primary transition-colors font-semibold text-white">
+                  All Products →
+                </Link>
+              </li>
             </ul>
           </div>
 
